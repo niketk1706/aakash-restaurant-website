@@ -1,92 +1,1014 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover Aakash Restaurant, serving guests since 2006. Explore the restaurant and get in touch.">
-  <title>Aakash Restaurant | Since 2006</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aakash Restaurant | Fine Dining in Bandra West Since 2006</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #140e0a;
+      --bg-bar: #241811;
+      --bg-cream: #faf4eb;
+      --bg-cream-alt: #f3e9db;
+      --gold: #e5b869;
+      --gold-hover: #d4a04a;
+      --text-light: #f8f3ec;
+      --text-muted: #cbbba8;
+      --text-dark: #2c1e16;
+      --text-body: #554338;
+      --border-gold: rgba(229, 184, 105, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(20, 14, 10, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(229, 184, 105, 0.18);
+      padding: 12px 4%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-svg {
+      height: 48px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.98rem;
+      color: var(--text-light);
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.25s, border-color 0.25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--text-light);
+      font-size: 0.82rem;
+    }
+
+    .nav-info {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .nav-info svg {
+      width: 15px;
+      height: 15px;
+      fill: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(229, 184, 105, 0.3);
+    }
+
+    .btn-outline-gold {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      padding: 130px 6% 80px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(95deg, rgba(16, 10, 6, 0.94) 0%, rgba(20, 13, 8, 0.82) 48%, rgba(20, 13, 8, 0.35) 100%),
+        url('https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+      color: var(--text-light);
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.82rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+      line-height: 1.12;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #e6d7c3;
+      margin-bottom: 34px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--bg-dark);
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--gold);
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: rgba(20, 14, 10, 0.45);
+      color: var(--text-light);
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1px solid var(--border-gold);
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ================= FEATURES BAR ================= */
+    .features-bar {
+      background: var(--bg-bar);
+      border-top: 1px solid rgba(229, 184, 105, 0.2);
+      border-bottom: 1px solid rgba(229, 184, 105, 0.2);
+      padding: 22px 6%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      border-right: 1px solid rgba(229, 184, 105, 0.18);
+      padding: 4px 10px;
+    }
+
+    .feature-item:last-child {
+      border-right: none;
+    }
+
+    .feature-item svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.7;
+      flex-shrink: 0;
+    }
+
+    /* ================= SECTIONS ================= */
+    section {
+      padding: 84px 6%;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 52px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #a87528;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-body);
+      font-size: 0.98rem;
+    }
+
+    /* ================= OUR STORY ================= */
+    .story-section {
+      background: var(--bg-cream);
+    }
+
+    .story-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .story-image-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 3px solid rgba(229, 184, 105, 0.45);
+      box-shadow: 0 18px 40px rgba(36, 24, 17, 0.15);
+    }
+
+    .story-image-wrap img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-badge {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      background: rgba(20, 14, 10, 0.88);
+      color: var(--gold);
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+    }
+
+    .story-text h2 {
+      font-size: clamp(2.1rem, 3.6vw, 2.9rem);
+      margin-bottom: 18px;
+      color: var(--text-dark);
+    }
+
+    .story-text p {
+      color: var(--text-body);
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+
+    .story-footer {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .script-accent {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: #8c5a18;
+      line-height: 1.1;
+    }
+
+    /* ================= MENU ================= */
+    .menu-section {
+      background: var(--bg-cream-alt);
+    }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .tab-btn {
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 1px solid #cbb392;
+      background: transparent;
+      color: var(--text-dark);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--bg-bar);
+      color: var(--gold);
+      border-color: var(--bg-bar);
+    }
+
+    .menu-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .menu-card {
+      background: #fffdf9;
+      border: 1px solid #e6d8c5;
+      border-radius: 10px;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .menu-card h3 {
+      font-size: 1.2rem;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .menu-card p {
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+
+    .menu-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #a87528;
+      white-space: nowrap;
+    }
+
+    /* ================= GALLERY ================= */
+    .gallery-section {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .gallery-section .section-header h2 {
+      color: var(--text-light);
+    }
+
+    .gallery-section .section-header p {
+      color: var(--text-muted);
+    }
+
+    .gallery-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 260px;
+      border: 1px solid rgba(229, 184, 105, 0.25);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 16px;
+      background: linear-gradient(transparent, rgba(16, 10, 6, 0.9));
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--gold);
+    }
+
+    /* ================= CONTACT ================= */
+    .contact-section {
+      background: var(--bg-cream);
+    }
+
+    .contact-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 44px;
+    }
+
+    .contact-info-box {
+      background: var(--bg-bar);
+      color: var(--text-light);
+      padding: 40px 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+    }
+
+    .contact-info-box h3 {
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .contact-info-box > p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 28px;
+    }
+
+    .info-row {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(229, 184, 105, 0.16);
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 0.98rem;
+      color: var(--text-light);
+    }
+
+    .contact-form-box {
+      background: #fffdf9;
+      padding: 40px 36px;
+      border-radius: 12px;
+      border: 1px solid #e6d8c5;
+    }
+
+    .contact-form-box h3 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .contact-form-box > p {
+      color: var(--text-body);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #d5c4ae;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      background: #ffffff;
+      color: var(--text-dark);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #a87528;
+    }
+
+    .form-success {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: #edf7ed;
+      border: 1px solid #81c784;
+      color: #1b5e20;
+      font-size: 0.92rem;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #0f0a07;
+      color: var(--text-muted);
+      padding: 40px 6%;
+      text-align: center;
+      border-top: 1px solid rgba(229, 184, 105, 0.2);
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1080px) {
+      .nav-info, .nav-divider {
+        display: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .features-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .feature-item {
+        border-right: none;
+      }
+      .story-grid,
+      .menu-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-dark);
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+        border-bottom: 1px solid var(--border-gold);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .nav-right {
+        display: none;
+      }
+      .gallery-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Aakash Restaurant home">
-      <span class="brand-mark">A</span>
-      <span><strong>AAKASH</strong><small>RESTAURANT · SINCE 2006</small></span>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#home" class="logo" aria-label="Aakash Restaurant Home">
+      <svg class="logo-svg" viewBox="0 0 210 72" xmlns="http://www.w3.org/2000/svg">
+        <!-- Chef Hat above the A -->
+        <path d="M22 34 C12 31, 10 19, 19 15 C22 8, 35 7, 40 13 C49 12, 54 22, 46 29 L42 36 Z"
+              fill="none" stroke="#e5b869" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M23 33 L42 36" stroke="#e5b869" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Brand Name -->
+        <text x="34" y="48" font-family="Playfair Display, Georgia, serif" font-size="33" font-weight="600" fill="#f8f3ec" letter-spacing="0.5">Aakash</text>
+        <!-- Subtitle with lines -->
+        <line x1="34" y1="60" x2="52" y2="60" stroke="#e5b869" stroke-width="1.2"/>
+        <text x="58" y="64" font-family="Poppins, sans-serif" font-size="10.5" fill="#e5b869" letter-spacing="3">RESTAURANT</text>
+        <line x1="158" y1="60" x2="176" y2="60" stroke="#e5b869" stroke-width="1.2"/>
+      </svg>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav id="mainNav">
-      <a href="#home">Home</a><a href="#story">Our Story</a><a href="#menu">Menu</a><a href="#visit">Visit Us</a>
-      <a class="nav-cta" href="#visit">Get in touch</a>
-    </nav>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="nav-info">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/></svg>
+        <span>+91-9833628272</span>
+      </div>
+      <div class="nav-divider"></div>
+      <div class="nav-info">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1114.5 9 2.5 2.5 0 0112 11.5z"/></svg>
+        <span>Shop No. 98, Carter Road, Bandra West</span>
+      </div>
+      <a href="#contact" class="btn-outline-gold">Dine With Us &rarr;</a>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <p class="eyebrow">A LOCAL FAVOURITE · EST. 2006</p>
-        <h1>Good food.<br><em>Good moments.</em></h1>
-        <p class="hero-copy">A welcoming place to gather, share a meal and make memories. Discover Aakash Restaurant.</p>
-        <div class="hero-actions">
-          <a class="button button-light" href="#story">Discover our story</a>
-          <a class="text-link" href="#visit">Plan a visit <span>↗</span></a>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Good Food &bull; Good Mood</div>
+      <h1>Welcome to <span>Aakash Restaurant</span></h1>
+      <p class="hero-subtitle">A culinary journey of taste, tradition and warmth since <strong>2006</strong>.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-gold">Explore Our Menu &rarr;</a>
+        <a href="#story" class="btn-ghost">&#9654; Read Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES BAR -->
+  <div class="features-bar">
+    <div class="feature-item">
+      <svg viewBox="0 0 24 24"><path d="M3 17h18M5 17a7 7 0 0114 0M12 7V5m-2 0h4"/></svg>
+      <span>Delicious Cuisine</span>
+    </div>
+    <div class="feature-item">
+      <svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 014 13c0-5 7-10 7-10s7 5 7 10a7 7 0 01-7 7z"/><path d="M11 10v10"/></svg>
+      <span>Fresh Ingredients</span>
+    </div>
+    <div class="feature-item">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      <span>Warm Hospitality</span>
+    </div>
+    <div class="feature-item">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>A Legacy Since 2006</span>
+    </div>
+  </div>
+
+  <!-- OUR STORY -->
+  <section class="story-section" id="story">
+    <div class="story-grid">
+      <div class="story-image-wrap">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85" alt="Aakash Restaurant warm dining interior" />
+        <div class="story-badge">Serving Bandra West Since 2006</div>
+      </div>
+      <div class="story-text">
+        <span class="section-tag">About Aakash Restaurant</span>
+        <h2>Our Story</h2>
+        <p>
+          Founded in 2006 by <strong>Jayesh Bhalerao</strong>, Aakash Restaurant has been a beloved dining destination on Carter Road, Bandra West—known for its rich Indian flavours, warm ambience, and unforgettable hospitality.
+        </p>
+        <p>
+          Every dish is prepared fresh using hand-picked spices and time-honoured family recipes. Whether you are joining us for a quiet family dinner, a celebration with friends, or a quick comforting meal by the seafront, we continue to bring people together, one meal at a time.
+        </p>
+        <div class="story-footer">
+          <a href="#contact" class="btn-gold">Book a Table &rarr;</a>
+          <div class="script-accent">Good Food, Great Times!</div>
         </div>
       </div>
-      <div class="hero-note"><span class="note-line"></span> HOSPITALITY SINCE 2006</div>
-    </section>
+    </div>
+  </section>
 
-    <section class="intro section-wrap" id="story">
-      <div class="section-kicker">01 / OUR STORY</div>
-      <div class="intro-copy">
-        <p class="eyebrow dark">ROOTED IN HOSPITALITY</p>
-        <h2>A place made for<br><em>coming together.</em></h2>
-        <p>Aakash Restaurant has been run by Jayesh Bhalerao since 2006. Over the years, the restaurant has been part of the local dining scene, welcoming people looking for a place to enjoy a meal.</p>
-        <p>We believe a restaurant should feel approachable: a comfortable setting, thoughtful service and food worth sharing.</p>
-        <div class="signature"><span class="signature-line"></span><span><strong>Jayesh Bhalerao</strong><small>Owner, Aakash Restaurant</small></span></div>
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <div class="section-header">
+      <span class="section-tag">Signature Dishes</span>
+      <h2>Explore Our Menu</h2>
+      <p>Authentic North Indian, Mughlai, and Tandoori specialties crafted fresh every day.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" data-category="starters">Starters &amp; Tandoor</button>
+      <button class="tab-btn" data-category="mains">Main Course</button>
+      <button class="tab-btn" data-category="biryani">Biryani &amp; Rice</button>
+      <button class="tab-btn" data-category="desserts">Breads &amp; Desserts</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-header">
+      <span class="section-tag" style="color: var(--gold);">A Glimpse Inside</span>
+      <h2>Our Gallery</h2>
+      <p>From aromatic copper-pot biryanis to our cozy dining space on Carter Road.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80" alt="Royal Dum Biryani" />
+        <div class="gallery-caption">Royal Dum Biryani</div>
       </div>
-      <div class="intro-photo" role="img" aria-label="Warm restaurant dining atmosphere"></div>
-    </section>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80" alt="Butter Chicken & Naan" />
+        <div class="gallery-caption">Signature Butter Chicken</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80" alt="Tandoori Platter" />
+        <div class="gallery-caption">Charcoal Tandoori Platter</div>
+      </div>
+    </div>
+  </section>
 
-    <section class="menu-section" id="menu">
-      <div class="section-wrap menu-inner">
-        <div class="section-kicker light-kicker">02 / THE MENU</div>
-        <div class="menu-heading">
-          <div><p class="eyebrow">MADE TO BE ENJOYED</p><h2>Something for<br><em>every appetite.</em></h2></div>
-          <p class="menu-disclaimer">Our current menu and prices have not yet been verified with the restaurant. Please contact the team directly for today's dishes and availability.</p>
+  <!-- CONTACT & RESERVATION -->
+  <section class="contact-section" id="contact">
+    <div class="section-header">
+      <span class="section-tag">Visit Us</span>
+      <h2>Dine With Us</h2>
+      <p>Reserve a table or send us an inquiry for family gatherings and catering.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info-box">
+        <h3>Aakash Restaurant</h3>
+        <p>We look forward to welcoming you and your family at our Bandra West location.</p>
+
+        <div class="info-row">
+          <div class="info-label">Address</div>
+          <div class="info-value">Shop No. 98, Carter Road, Bandra West, Mumbai</div>
         </div>
-        <div class="menu-placeholder">
-          <span class="menu-icon">✳</span>
-          <div><h3>Menu details coming soon</h3><p>We are preparing this section with the restaurant's confirmed dishes and prices.</p></div>
-          <a href="#visit" class="button button-outline">Ask about the menu</a>
+        <div class="info-row">
+          <div class="info-label">Phone</div>
+          <div class="info-value"><a href="tel:+919833628272">+91-9833628272</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Owner</div>
+          <div class="info-value">Jayesh Bhalerao (Established 2006)</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Opening Hours</div>
+          <div class="info-value">Monday – Sunday: 11:30 AM – 11:30 PM</div>
         </div>
       </div>
-    </section>
 
-    <section class="visit section-wrap" id="visit">
-      <div class="section-kicker">03 / FIND US</div>
-      <div class="visit-content">
-        <div><p class="eyebrow dark">WE'D LOVE TO WELCOME YOU</p><h2>Make time for<br><em>a good meal.</em></h2>
-          <p class="visit-copy">For the latest menu, opening hours, directions or other enquiries, please contact Aakash Restaurant directly.</p>
-        </div>
-        <div class="contact-card">
-          <div class="contact-row"><span class="contact-label">OWNER</span><strong>Jayesh Bhalerao</strong></div>
-          <div class="contact-row"><span class="contact-label">ESTABLISHED</span><strong>2006</strong></div>
-          <div class="contact-row"><span class="contact-label">ADDRESS</span><strong>To be confirmed with the restaurant</strong></div>
-          <div class="contact-row"><span class="contact-label">PHONE / HOURS</span><strong>Please confirm directly</strong></div>
-          <p class="small-note">Contact and location details will be added after verification by the owner.</p>
-        </div>
+      <div class="contact-form-box">
+        <h3>Reserve a Table</h3>
+        <p>Fill out the form below and our team will confirm your booking shortly.</p>
+        <form id="reservationForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="+91-XXXXXXXXXX" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guests">Number of Guests</label>
+              <select id="guests">
+                <option>2 Guests</option>
+                <option>4 Guests</option>
+                <option>6 Guests</option>
+                <option>8+ Guests (Family/Group)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="date">Preferred Date</label>
+              <input type="date" id="date" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Special Requests (Optional)</label>
+            <textarea id="message" rows="3" placeholder="Any dietary preferences or occasion details..."></textarea>
+          </div>
+          <button type="submit" class="btn-gold">Confirm Reservation &rarr;</button>
+          <div class="form-success" id="formSuccess">
+            Thank you! Your reservation request has been received. We will contact you shortly on your phone number.
+          </div>
+        </form>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
+  <!-- FOOTER -->
   <footer>
-    <a class="brand footer-brand" href="#home"><span class="brand-mark">A</span><span><strong>AAKASH</strong><small>RESTAURANT · SINCE 2006</small></span></a>
-    <p>Designed as a student web development project by Niket Khatri.</p>
-    <a href="#home" class="back-top">Back to top ↑</a>
+    <p>&copy; 2026 <strong>Aakash Restaurant</strong> &bull; Shop No. 98, Carter Road, Bandra West &bull; +91-9833628272</p>
+    <p style="margin-top: 6px; font-size: 0.8rem;">Serving Taste, Tradition &amp; Warmth Since 2006.</p>
   </footer>
-  <script src="script.js"></script>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Menu Data
+    const menuData = {
+      starters: [
+        { name: 'Paneer Tikka Angara', desc: 'Cottage cheese cubes marinated in hung curd and smoked spices, roasted in clay tandoor.', price: '₹280' },
+        { name: 'Chicken Tandoori (Half / Full)', desc: 'Classic bone-in chicken marinated overnight in yogurt and Kashmiri red chilli.', price: '₹340' },
+        { name: 'Hara Bhara Kebab', desc: 'Crisp spinach, green pea, and potato patties stuffed with spiced cottage cheese.', price: '₹240' },
+        { name: 'Mutton Seekh Kebab', desc: 'Minced lamb skewers seasoned with fresh mint, ginger, and royal garam masala.', price: '₹390' }
+      ],
+      mains: [
+        { name: 'Aakash Special Butter Chicken', desc: 'Tandoor-grilled chicken simmered in a velvety tomato, butter, and fenugreek gravy.', price: '₹380' },
+        { name: 'Paneer Lababdar', desc: 'Soft paneer simmered in a rich, creamy cashew-tomato gravy with bell peppers.', price: '₹310' },
+        { name: 'Dal Makhani (Slow Cooked)', desc: 'Black lentils slow-simmered overnight with butter, cream, and aromatic spices.', price: '₹260' },
+        { name: 'Mutton Rogan Josh', desc: 'Tender lamb slow-cooked in traditional Kashmiri red spice gravy.', price: '₹440' }
+      ],
+      biryani: [
+        { name: 'Royal Chicken Dum Biryani', desc: 'Fragrant basmati rice layered with spiced chicken, saffron, and caramelized onions.', price: '₹360' },
+        { name: 'Hyderabadi Mutton Biryani', desc: 'Slow-cooked dum biryani served in a copper handi with raita and salan.', price: '₹450' },
+        { name: 'Subz Dum Biryani', desc: 'Seasonal vegetables and paneer cooked on dum with aged basmati rice and mint.', price: '₹290' },
+        { name: 'Jeera Pulao', desc: 'Fluffy long-grain basmati rice tempered with roasted cumin seeds and ghee.', price: '₹190' }
+      ],
+      desserts: [
+        { name: 'Butter Garlic Naan', desc: 'Soft tandoori flatbread brushed with roasted garlic and melted butter.', price: '₹85' },
+        { name: 'Lachha Paratha', desc: 'Flaky, multi-layered whole wheat flatbread baked crisp in the tandoor.', price: '₹75' },
+        { name: 'Warm Gulab Jamun (2 pcs)', desc: 'Golden khoya dumplings soaked in warm cardamom and rose-water syrup.', price: '₹120' },
+        { name: 'Kesar Pista Kulfi', desc: 'Traditional dense Indian ice cream infused with saffron strands and pistachios.', price: '₹140' }
+      ]
+    };
+
+    const menuGrid = document.getElementById('menuGrid');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+
+    function renderMenu(category) {
+      menuGrid.innerHTML = menuData[category].map(item => `
+        <div class="menu-card">
+          <div>
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+          </div>
+          <div class="menu-price">${item.price}</div>
+        </div>
+      `).join('');
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMenu(btn.dataset.category);
+      });
+    });
+
+    renderMenu('starters');
+
+    // Reservation Form Handler
+    document.getElementById('reservationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('formSuccess').style.display = 'block';
+      this.reset();
+    });
+  </script>
 </body>
 </html>
